@@ -20,7 +20,7 @@ app.use(cors());            // allow the TeeVibe frontend to call this API
 app.use(express.json());    // parse JSON request bodies into req.body
 
 // Health check — returns 200 if the process is up. App Insights / App Service use this.
-app.get('/health', (req, res) => res.json({ status: 'ok', time: new Date().toISOString() }));
+app.get('/health', (req, res) => res.json({ status: 'ok', version: 'v2-cicd', time: new Date().toISOString() }));
 
 // Feature routes
 app.use('/api/products', productsRouter);
